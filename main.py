@@ -2,6 +2,7 @@ import sys, os
 import time
 import psutil
 import platform
+import muse_local
 
 from pathlib import Path
 
@@ -498,6 +499,16 @@ def get_prepared_index_html():
                 raw = raw.replace(target_noise_hs, replacement_noise_hs, 1)
             raw = raw.replace('<title>Project Hatch</title>', '<title>Muse</title>')
 
+            raw = raw.rsplit("</body>", 1)[0] + """
+<script>
+if (['localhost', '127.0.0.1'].includes(location.hostname)) {
+  const localChat = document.createElement('a');
+  localChat.href = '/local-voice';
+  localChat.textContent = 'Local voice';
+  localChat.style.cssText = 'position:fixed;right:16px;top:12px;z-index:1000;background:#193b39;color:white;padding:7px 14px;border-radius:18px;font:14px system-ui';
+  document.body.append(localChat);
+}
+</script></body></html>"""
             _INDEX_HTML_CACHE = raw.encode("utf-8")
             print("[Muse] Hatch UI index cached successfully.", flush=True)
             return _INDEX_HTML_CACHE
@@ -3809,6 +3820,8 @@ class MuseAgentHandler(SimpleHTTPRequestHandler):
             pass
 
     def do_GET(self):
+        if muse_local.handle(self):
+            return
         # Native Meta Muse Connectors HTTP API routes
         clean_p = self.path.split("?")[0].split("#")[0]
 
@@ -4722,6 +4735,8 @@ class MuseAgentHandler(SimpleHTTPRequestHandler):
         super().do_GET()
 
     def do_POST(self):
+        if muse_local.handle(self):
+            return
         import urllib.request, urllib.parse, urllib.error
         clean_p = self.path.split("?")[0].split("#")[0]
 
@@ -6109,6 +6124,10 @@ class MuseAgentHandler(SimpleHTTPRequestHandler):
         pass
 
 def start_server():
+    if "--local-only" in sys.argv:
+        with ThreadingHTTPServer(("127.0.0.1", PORT), muse_local.LocalHandler) as server:
+            server.serve_forever()
+        return
     try:
         from tunnel_manager import RemoteTunnelManager
         tm = RemoteTunnelManager.get_instance()

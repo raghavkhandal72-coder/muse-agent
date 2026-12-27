@@ -287,3 +287,27 @@ Distributed under the **MIT License**. See [`LICENSE`](LICENSE) for details.
   <b>Architected with ❤️ by <a href="https://github.com/raghavkhandal72-coder">Raghav Khandal (@raghavkhandal72-coder)</a></b><br>
   <i>⭐ One agent. Infinite capability. Star us on GitHub! ⭐</i>
 </div>
+
+## Local voice chat
+
+Run Ollama locally on its default port 11434, then start Muse from the repo root.
+
+```sh
+python main.py --headless --local-only
+```
+
+Open http://127.0.0.1:8765/local-voice on the same device. This mode binds
+only to loopback, skips the remote tunnel and serves only the chat UI and
+its endpoints. The regular desktop UI also links to Local voice on localhost.
+
+- Select an installed model or expand **Install a model**. Downloads require
+  confirmation and an internet connection to the Ollama registry. The curated
+  choices are llama3.2:1b and gemma3:1b.
+- Chat uses the local daemon directly, with no agent tools or cloud fallback.
+  Remote models are excluded. For fully offline operation, also disable cloud
+  features in Ollama itself. Muse retains chat in the tab and passes up to five
+  previous exchanges to the model. Clear chat resets this context.
+- Select Hindi or English. **Dictate** requests on-device recognition only,
+  then lets you edit the transcript before sending. **Read aloud** selects a
+  local voice for the last response. Support depends on your browser, microphone
+  permissions and installed language packs. Text chat works without audio.
