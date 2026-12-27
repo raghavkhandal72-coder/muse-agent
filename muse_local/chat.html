@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Local voice · Muse</title>
+<style>
+:root{color-scheme:dark;font:16px/1.5 system-ui;color:#f4f7fb;background:#0e151b}
+*{box-sizing:border-box}
+body{max-width:800px;margin:auto;padding:clamp(14px,4vw,40px)}
+h1{letter-spacing:-.04em;margin:0;font-size:clamp(30px,6vw,50px)}
+small,#status{color:#aac3cb}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}
+button,select,textarea{color:inherit;font:inherit;background:#1b2936;border:1px solid #43545f;border-radius:12px;padding:9px 13px;max-width:100%}
+button{cursor:pointer}
+button:hover{border-color:#74dfc6}
+button:disabled{opacity:.48;cursor:default}
+.primary{background:#90e7cb;color:#102422;font-weight:650;margin-left:auto}
+#thread{min-height:150px;max-height:42vh;overflow:auto;padding:0 4px}
+article{white-space:pre-wrap;overflow-wrap:anywhere;background:#192633;border-radius:14px;padding:14px 18px;margin:10px 0;width:fit-content;max-width:92%}
+article.user{background:#204842;margin-left:auto}
+textarea{width:100%;resize:vertical}
+summary{cursor:pointer;color:#90e7cb}
+label{display:flex;align-items:center;gap:6px}
+</style>
+<main>
+<small>MUSE &nbsp; / &nbsp; ON DEVICE</small>
+<h1>Local voice chat</h1>
+<small>Ollama on this device. No agent tools. Close this tab to clear the conversation.</small>
+<div class="row"><select id="model" aria-label="Local model"></select><button id="refresh">Refresh</button><button id="clear">Clear chat</button></div>
+<details><summary>Install a model</summary>
+<p>Ollama downloads weights from its registry. This requires internet access and disk space.</p>
+<div class="row"><select id="catalog" aria-label="Available downloads"></select><button id="pull">Download</button></div>
+</details>
+<div id="thread" role="log" aria-label="Conversation"></div>
+<p id="status" role="status">Connecting to Ollama…</p>
+<form>
+<textarea id="prompt" placeholder="Type or dictate a message…" aria-label="Message" rows="3" maxlength="8000" required></textarea>
+<div class="row">
+<select id="lang" aria-label="Voice language"><option value="en-IN">English (India)</option><option value="hi-IN">हिन्दी</option><option value="en-US">English (US)</option></select>
+<button type="button" id="mic">Dictate</button>
+<button type="button" id="listen">Read aloud</button>
+<button class="primary" id="send" disabled>Send</button>
+</div>
+</form>
+<small>Dictation requires on-device speech recognition and a language pack. Read aloud uses installed voices only.</small>
+</main>
+<script src="/local-voice.js"></script>
+</html>
