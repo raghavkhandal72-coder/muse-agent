@@ -24,8 +24,13 @@ jobs:
 
     - name: Scan for Accidental Hardcoded API Keys
       run: |
-        if grep -rnE "(nvapi-[a-zA-Z0-9_-]{20,}|AQ\.Ab8R|6d7946957364b8de4a738f8efcf2a436)" . --exclude-dir=.git; then
+        # Keep the same signatures without matching this workflow's own source.
+        # Print only filenames so a finding never exposes a key in the log.
+        if git grep -lE "(nvapi-[a-zA-Z0-9_-]{20,}|AQ\.Ab8R|[6]d7946957364b8de4a738f8efcf2a436)" -- .; then
           echo "ERROR: Hardcoded API key detected!"
           exit 1
+        else
+          result=$?
+          if [ "$result" -ne 1 ]; then exit "$result"; fi
         fi
         echo "Security scan passed: 0 hardcoded keys found."
